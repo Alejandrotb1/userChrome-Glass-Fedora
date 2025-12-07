@@ -1,0 +1,47 @@
+/* ========================================================================
+   INTERFAZ: FONDO DE IMAGEN GLOBAL
+   ======================================================================== */
+
+:root {
+  /* Cargamos  imagen como variable global */
+  --wallpaper: url("fondo.jpg");
+}
+
+/* 1. Aplicar la imagen al fondo principal de la ventana */
+#main-window,
+#navigator-toolbox,
+#tabbrowser-tabs,
+#sidebar-box {
+  background-image: var(--wallpaper) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+  background-color: transparent !important;
+}
+
+/* 2. Hacer transparentes los paneles intermedios */
+#tabbrowser-tabpanels,
+#browser,
+#appcontent,
+toolbar {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* 3. Barra de URL (Cristal para que leas lo que escribes) */
+#urlbar-background {
+  background-color: rgba(0, 0, 0, 0.6) !important; /* Negro al 60% */
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 4. Pestaña Activa (Para que sepas dónde estás) */
+.tab-background[selected="true"] {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Restaurar visibilidad de pestañas (por si las tenías ocultas) */
+#tabbrowser-tabs {
+  visibility: visible !important;
+}

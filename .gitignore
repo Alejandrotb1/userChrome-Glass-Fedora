@@ -1,0 +1,14 @@
+
+*
+
+!.gitignore
+
+!README.md
+!LICENSE
+
+!userChrome.css
+!userContent.css
+
+!preview.png
+!screenshot.jpg
+!fondo.jpg

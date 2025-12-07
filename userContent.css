@@ -1,0 +1,65 @@
+@-moz-document url-prefix("http"), url-prefix("https"), url-prefix("about:") {
+  html,
+  body {
+    background-image: url("fondo.jpg") !important;
+    background-size: cover !important;
+    background-attachment: fixed !important;
+    background-position: center !important;
+    background-color: transparent !important;
+  }
+}
+
+@-moz-document url-prefix("http"), url-prefix("https") {
+  body::before {
+    content: "";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(
+      18,
+      18,
+      18,
+      0.85
+    ); /* <--- AJUSTA ESTO: Más alto = Más oscuro/legible */
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+@-moz-document domain("youtube.com") {
+  html,
+  body,
+  ytd-app,
+  #content,
+  #page-manager,
+  #columns,
+  #masthead-container {
+    background-color: transparent !important;
+    --yt-spec-base-background: transparent !important;
+    --yt-spec-general-background-a: transparent !important;
+    --yt-spec-menu-background: rgba(
+      20,
+      20,
+      20,
+      0.9
+    ) !important; /* Menús legibles */
+  }
+}
+
+/* PÁGINAS INTERNAS (about:config, etc) */
+/* Para que no se vean blancas ni rotas */
+@-moz-document url-prefix("about:") {
+  body,
+  page {
+    background-color: rgba(
+      20,
+      20,
+      20,
+      0.8
+    ) !important; /* Fondo oscuro sobre tu imagen */
+    color: #eee !important; /* Texto claro */
+  }
+}
